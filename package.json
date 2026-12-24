@@ -1,0 +1,13 @@
+{
+  "name": "spaceship-blender",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lantern: a family spacecraft to walk through in 3D",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  }
+}

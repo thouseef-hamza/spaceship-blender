@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "spaceship-blender",
+  "compatibility_date": "2026-12-01",
+  // the finished site, served as it is
+  "assets": { "directory": "./public", "not_found_handling": "404-page" },
+  // keeps the address that was added in the Cloudflare dashboard
+  "routes": [{ "pattern": "spaceship.thouseef-hamza.com", "custom_domain": true }],
+  "workers_dev": true
+}

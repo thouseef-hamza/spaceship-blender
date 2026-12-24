@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lantern: walk through a family spacecraft</title>
+<meta name="description" content="Fly around the Lantern, a 130 metre family spacecraft, or walk inside in 3D. Switch gravity off and float, start its fusion reactor, and drive a rover on Mars and the Moon.">
+<link rel="canonical" href="https://spaceship.thouseef-hamza.com/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://spaceship.thouseef-hamza.com/"><meta property="og:title" content="Lantern: walk through a family spacecraft"><meta property="og:description" content="Fly around the Lantern, a 130 metre family spacecraft, or walk inside in 3D. Switch gravity off and float, start its fusion reactor, and drive a rover on Mars and the Moon."><meta property="og:image" content="https://spaceship.thouseef-hamza.com/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#050607">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/lantern.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head>
+<body>
+<div id="lantern">
+  <canvas id="view" tabindex="0" aria-label="3D view of the Lantern spacecraft"></canvas>
+  <div id="aim" hidden></div><div id="tip" hidden></div>
+  <header id="top"><h1>Lantern</h1><p id="where"></p></header>
+  <nav id="modes" aria-label="How to look around" hidden>
+    <button data-mode="outside" aria-pressed="true"><kbd>1</kbd>Fly outside</button>
+    <button data-mode="third" aria-pressed="false"><kbd>2</kbd>Walk with a figure</button>
+    <button data-mode="first" aria-pressed="false"><kbd>3</kbd>Own eyes</button>
+  </nav>
+  <div id="tools" hidden>
+    <button id="bPlaces" aria-expanded="false">Rooms</button>
+    <button id="bSound" aria-pressed="true">Sound on</button><input id="vol" type="range" min="0" max="100" value="80" aria-label="Volume">
+    <button id="bSet" aria-expanded="false">Quality</button><button id="bHelp" aria-expanded="false">Keys</button><button id="bFull">Full screen</button>
+  </div>
+  <div id="grav" hidden><button id="bGrav"><kbd>G</kbd><span>Gravity off</span></button><button id="bWhy">Why?</button></div>
+  <div id="ground" hidden><p id="gInfo"><b id="gSpd">0</b><span>km/h</span></p><button id="gKey"><kbd>K</kbd><span>Turn the key</span></button><button id="gSwap"><kbd>V</kbd><span>Flying bike</span></button><button id="gWhy">About this place</button><button id="gBack"><kbd>B</kbd><span>Back to the ship</span></button></div>
+  <div id="places" class="pop" hidden></div>
+  <div id="set" class="pop" hidden><h2>Picture quality</h2><div id="ql"></div><label><input id="comfort" type="checkbox" checked> Steady view while floating. Turn it on if flying makes you dizzy</label><p id="stats"></p></div>
+  <div id="help" class="pop" hidden><h2>Keys</h2><dl><div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></dt><dd>Move</dd></div><div><dt>Mouse</dt><dd>Look. Click the view to hold the mouse, Esc to free it</dd></div><div><dt><kbd>Shift</kbd></dt><dd>Run, or fly faster</dd></div><div><dt><kbd>Q</kbd><kbd>E</kbd></dt><dd>Down and up, outside and when floating</dd></div><div><dt>Wheel</dt><dd>Closer or further</dd></div><div><dt>Click a part</dt><dd>Read about it</dd></div><div><dt><kbd>G</kbd></dt><dd>Gravity on or off. In the home ring: stop or turn the ring</dd></div><div><dt>Floating</dt><dd>W A S D jets, E up, Q down, X stop, Z and C roll</dd></div><div><dt><kbd>T</kbd></dt><dd>Space walk, at the airlock in the explorer hall</dd></div><div><dt><kbd>F</kbd></dt><dd>Take a loose thing, F again to throw</dd></div><div><dt><kbd>R</kbd></dt><dd>Run the part</dd></div><div><dt>On a planet</dt><dd>K key, W A S D drive, Space brake, V other vehicle, X upright, B back</dd></div><div><dt><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd></dt><dd>Outside, figure, own eyes</dd></div><div><dt><kbd>M</kbd></dt><dd>Sound on or off</dd></div></dl><p><a href="sources.html" target="_blank" rel="noopener">Where the facts come from</a></p></div>
+  <aside id="part" hidden aria-live="polite"><button id="pClose" aria-label="Close">Close</button><p id="pTag"></p><h2 id="pName"></h2><p id="pJob"></p><div id="pForge" hidden></div><button id="pRun"><kbd>R</kbd><span>Run</span></button><p id="pResult" hidden></p><div id="pHand" hidden></div><section><h3>How it works</h3><p id="pHow"></p><h3 id="pIdeaT"></h3><p id="pIdea"></p><h3>Made of</h3><p id="pMat"></p><p id="pMtag"></p><h3>Where it is found</h3><p id="pWhere"></p><h3>Why this material</h3><p id="pMsci"></p><h3>Is it real?</h3><p id="pWhy"></p></section></aside>
+  <p id="hint" hidden></p>
+  <div id="load"><div id="loadIn"><h2>Lantern</h2><p id="loadMsg">Getting the ship ready</p><div id="bar"><i></i></div><button id="go" hidden>Step aboard</button><p id="loadSub">Best with headphones</p></div></div>
+  <div id="phone" hidden><img src="data/still.jpg" alt="The Lantern above an ocean planet"><div><h2>Lantern</h2><p>This ship is made for a computer screen. Open this page on a computer to fly around it and walk inside.</p></div></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
