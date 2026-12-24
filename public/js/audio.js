@@ -57,6 +57,9 @@ export class Sound {
   jet(v, inSuit) { if (!this.on) return; if (!this.jetN) { this.jetN = this.loopNoise('bandpass', 2300, .5, 0); this.jetN.a.connect(this.dry); } this.set(this.jetN.a.gain, v * .10, v > 0 ? .03 : .06); this.set(this.jetN.fl.frequency, inSuit ? 640 : 2300, .1); }
   // inside the helmet there is only your own breath: space carries no sound
   suit(on) { if (!this.on || this.inSuit === on) return; this.inSuit = on; this.set(this.humG.gain, on ? 0 : .1); if (on) { const f = () => { if (!this.inSuit) return; this.puff(520, 900, 1.3, .050, .9, 'bandpass', 0, .7); this.puff(900, 380, 1.6, .060, .8, 'bandpass', 1.75, .35); this.tone(1000, .02, .006, 'sine', 1000, 3.3); this.bt = setTimeout(f, 4200); }; f(); this.set(this.air.a.gain, .004); } else clearTimeout(this.bt); }
+  // paper, pencil and sliding parts in the blueprint
+  blue(k, v) { if (!this.on) return; if (k === 'over') { const n = this.c.currentTime; if (n - (this.bo || 0) < .07) return; this.bo = n; this.puff(3600, 2600, .022, .020, 3, 'bandpass', 0, .001); } if (k === 'turn') { this.puff(900, 3600, .20, .075, .7, 'bandpass', 0, .05); this.puff(3200, 900, .24, .06, .8, 'bandpass', .14, .03); } if (k === 'draw') for (let i = 0; i < 9; i++) this.puff(rnd(2300, 3900), rnd(2600, 4600), rnd(.08, .19), .017, 2.4, 'bandpass', .12 + i * .15 + rnd(0, .05), .02); if (k === 'pull') { this.puff(v ? 300 : 900, v ? 900 : 300, 1.2, .07, .9, 'bandpass', 0, .25); this.tone(v ? 86 : 150, 1.15, .06, 'triangle', v ? 150 : 86); for (let i = 0; i < 4; i++) this.click2(.1 + i * .24); if (!v) this.tone(70, .2, .18, 'sine', 42, 1.2); } }
+  click2(at) { this.puff(2600, 900, .03, .05, 2.2, 'bandpass', at, .001); this.tone(170, .05, .06, 'triangle', 90, at); }
   ui(a) { this.tone(a ? 1100 : 760, .06, .025, 'sine', a ? 1500 : 620); }
   // each Run gets its own sound, built from what the part does
   run(names, dur, size) {
